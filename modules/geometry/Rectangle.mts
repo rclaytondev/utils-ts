@@ -226,6 +226,10 @@ export class Rectangle {
 		else { return "down"; }
 	}
 
+	copy() {
+		return Rectangle.fromBounds(this.left, this.right, this.top, this.bottom);
+	}
+
 	isInfinite() {
 		return this.width === Infinity || this.height === Infinity;
 	}
