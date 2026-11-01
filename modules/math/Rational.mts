@@ -81,6 +81,9 @@ export class Rational {
 	isLessThanOrEqualTo(rational: Rational) {
 		return this.compare(rational) <= 0;
 	}
+	isInteger() {
+		return this.numerator % this.denominator === 0;
+	}
 
 	static parse(str: string) {
 		const [[_, numeratorString, denominatorString]] = str.matchAll(/^(-?\d+)\/(-?\d+)$/g);
