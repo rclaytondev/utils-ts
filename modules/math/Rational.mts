@@ -84,6 +84,12 @@ export class Rational {
 	isInteger() {
 		return this.numerator % this.denominator === 0;
 	}
+	toInteger() {
+		if(!this.isInteger()) {
+			throw new Error(`Called toInteger on a rational (${this}) that was not an integer.`);
+		}
+		return this.numerator / this.denominator;
+	}
 
 	static parse(str: string) {
 		const [[_, numeratorString, denominatorString]] = str.matchAll(/^(-?\d+)\/(-?\d+)$/g);
