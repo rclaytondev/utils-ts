@@ -227,4 +227,7 @@ export class MathUtils {
 	static fromDigits(digits: number[]) {
 		return Number.parseInt(digits.join(""));
 	}
+	static isSquare(n: number) {
+		return n >= 0 && Math.round(Math.sqrt(n)) ** 2 === n;
+	}
 }
