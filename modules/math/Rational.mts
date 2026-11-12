@@ -29,8 +29,14 @@ export class Rational {
 	add(rational: Rational) {
 		return new Rational(this.numerator * rational.denominator + this.denominator * rational.numerator, this.denominator * rational.denominator);
 	}
+	addInteger(int: number) {
+		return new Rational(this.numerator + this.denominator * int, this.denominator);
+	}
 	multiply(rational: Rational) {
 		return new Rational(this.numerator * rational.numerator, this.denominator * rational.denominator);
+	}
+	squared() {
+		return this.multiply(this);
 	}
 	opposite() {
 		return new Rational(-this.numerator, this.denominator);
