@@ -96,6 +96,9 @@ export class Rational {
 		}
 		return this.numerator / this.denominator;
 	}
+	floor() {
+		return Math.floor(this.numerator / this.denominator);
+	}
 
 	static parse(str: string) {
 		const [[_, numeratorString, denominatorString]] = str.matchAll(/^(-?\d+)\/(-?\d+)$/g);

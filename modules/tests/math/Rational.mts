@@ -41,3 +41,15 @@ describe("Rational.isGreaterThan", () => {
 		});
 	}
 });
+describe("Rational.floor", () => {
+	it("returns the largest integer less than or equal to the given Rational", () => {
+		assert.equal(new Rational(11, 6).floor(), 1);
+		assert.equal(new Rational(12, 6).floor(), 2);
+		assert.equal(new Rational(13, 6).floor(), 2);
+	});
+	it("works for negative inputs, rounding towards negative infinity", () => {
+		assert.equal(new Rational(-11, 6).floor(), -2);
+		assert.equal(new Rational(-12, 6).floor(), -2);
+		assert.equal(new Rational(-13, 6).floor(), -3);
+	});
+});
