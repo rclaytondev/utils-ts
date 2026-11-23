@@ -83,18 +83,21 @@ export class MathUtils {
 		if(num1 !== Math.floor(num1) || num2 !== Math.floor(num2)) {
 			throw new Error("Calculating Bezout coefficients when either of the inputs are non-integers is not currently supported.");
 		}
+		return MathUtils.bezoutCoefficientsHelper(num1, num2);
+	}
+	private static bezoutCoefficientsHelper(num1: number, num2: number): [number, number] {
 		if(num1 % num2 === 0) {
 			return [0, 1];
 		}
 		else if(num2 % num1 === 0) {
 			return [1, 0];
 		}
-		if(num1 < num2) {
-			const [coef1, coef2] = MathUtils.bezoutCoefficients(num1, num2 % num1);
+		else if(num1 < num2) {
+			const [coef1, coef2] = MathUtils.bezoutCoefficientsHelper(num1, num2 % num1);
 			return [coef1 - Math.floor(num2 / num1) * coef2, coef2];
 		}
 		else {
-			const [coef1, coef2] = MathUtils.bezoutCoefficients(num1 % num2, num2);
+			const [coef1, coef2] = MathUtils.bezoutCoefficientsHelper(num1 % num2, num2);
 			return [coef1, coef2 - Math.floor(num1 / num2) * coef1];
 		}
 	}
