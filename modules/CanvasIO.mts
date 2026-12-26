@@ -175,6 +175,11 @@ export class CanvasIO {
 		this.polygon(...coordinates);
 		this.ctx.stroke();
 	}
+	clipPoly(...coordinates: number[] | Vector[]) {
+		this.ctx.beginPath();
+		this.polygon(...coordinates);
+		this.ctx.clip();
+	}
 	circle(x: number, y: number, radius: number) {
 		this.ctx.arc(x, y, radius, 0, 2 * Math.PI);
 	}
