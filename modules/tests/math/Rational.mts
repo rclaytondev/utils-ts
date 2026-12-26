@@ -53,3 +53,15 @@ describe("Rational.floor", () => {
 		assert.equal(new Rational(-13, 6).floor(), -3);
 	});
 });
+describe("Rational.ceil", () => {
+	it("returns the smallest integer greater than or equal to the given Rational", () => {
+		assert.equal(new Rational(11, 6).ceil(), 2);
+		assert.equal(new Rational(12, 6).ceil(), 2);
+		assert.equal(new Rational(13, 6).ceil(), 3);
+	});
+	it("works for negative inputs, rounding towards positive infinity", () => {
+		assert.equal(new Rational(-11, 6).ceil(), -1);
+		assert.equal(new Rational(-12, 6).ceil(), -2);
+		assert.equal(new Rational(-13, 6).ceil(), -2);
+	});
+});
